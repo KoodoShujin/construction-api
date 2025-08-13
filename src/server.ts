@@ -46,7 +46,7 @@ async function bootstrap() {
 		// sync db
 		await SequelizeConfig.sync();
 
-		const port = process.env.PORT || 3001;
+		const port = process.env.PORT || 3000;
 
 		// listening on a port
 		app.listen(port, () => {

@@ -1,0 +1,136 @@
+{
+	"info": {
+		"name": "Construction Tech API",
+		"description": "Postman collection for testing Construction Tech API endpoints (Auth, Projects, Bids, Milestones).",
+		"schema": "[https://schema.getpostman.com/json/collection/v2.1.0/collection.json](https://schema.getpostman.com/json/collection/v2.1.0/collection.json)"
+	},
+	"item": [
+		{
+			"name": "Auth - Register",
+			"request": {
+				"method": "POST",
+				"header": [{ "key": "Content-Type", "value": "application/json" }],
+				"body": {
+					"mode": "raw",
+					"raw": "{'name': 'John Doe', 'email': '[john@example.com](mailto:john@example.com)', 'password': 'password123', 'role': 'homeowner'}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/auth/register",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["auth", "register"]
+				}
+			}
+		},
+		{
+			"name": "Auth - Login",
+			"request": {
+				"method": "POST",
+				"header": [{ "key": "Content-Type", "value": "application/json" }],
+				"body": {
+					"mode": "raw",
+					"raw": "{'email': '[john@example.com](mailto:john@example.com)', 'password': 'password123'}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/auth/login",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["auth", "login"]
+				}
+			}
+		},
+		{
+			"name": "Projects - Create Project",
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" },
+					{ "key": "Authorization", "value": "Bearer <JWT_TOKEN>" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{'title': 'New House Build', 'description': '3-bedroom house', 'location': 'Lagos'}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/projects",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["projects"]
+				}
+			}
+		},
+		{
+			"name": "Bids - Submit Bid",
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" },
+					{ "key": "Authorization", "value": "Bearer <JWT_TOKEN>" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{'projectId': 1, 'price': 15000, 'durationEstimate': '30 days'}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/bids",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["bids"]
+				}
+			}
+		},
+		{
+			"name": "Bids - Get Bids by Project",
+			"request": {
+				"method": "GET",
+				"header": [{ "key": "Authorization", "value": "Bearer <JWT_TOKEN>" }],
+				"url": {
+					"raw": "http://localhost:3000/bids/project/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["bids", "project", "1"]
+				}
+			}
+		},
+		{
+			"name": "Milestones - Create Milestone",
+			"request": {
+				"method": "POST",
+				"header": [
+					{ "key": "Content-Type", "value": "application/json" },
+					{ "key": "Authorization", "value": "Bearer <JWT_TOKEN>" }
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{'projectId': 1, 'description': 'Foundation completed', 'status': 'completed'}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/milestones",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["milestones"]
+				}
+			}
+		},
+		{
+			"name": "Milestones - Get Milestones by Project",
+			"request": {
+				"method": "GET",
+				"header": [{ "key": "Authorization", "value": "Bearer <JWT_TOKEN>" }],
+				"url": {
+					"raw": "http://localhost:3000/milestones/project/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "3000",
+					"path": ["milestones", "project", "1"]
+				}
+			}
+		}
+	]
+}
