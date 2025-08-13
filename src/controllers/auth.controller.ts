@@ -10,6 +10,11 @@ export const register = async (req: Request, res: Response) => {
 	try {
 		const { name, email, password, role } = req.body;
 
+		// check if user already exists
+		const doesUserExist = Boolean(await User.findOne({ where: { email } }));
+		if (doesUserExist)
+			return res.status(400).json({ message: "Email has already been used" });
+
 		const hashedPassword = await bcrypt.hash(password, 10);
 
 		const user = await User.create({
@@ -41,7 +46,7 @@ export const login = async (req: Request, res: Response) => {
 
 		const token = jwt.sign(
 			{ id: user.id, role: user.role },
-			process.env.JWT_SECRET as string,
+			(process.env.JWT_SECRET as string) ?? "",
 			{ expiresIn: "1d" }
 		);
 

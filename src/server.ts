@@ -12,7 +12,9 @@ import morgan from "morgan";
 import authRoutes from "./routes/auth.routes";
 import projectRoutes from "./routes/project.routes";
 import bidRoutes from "./routes/bid.routes";
-import milestoneRoutes from "./routes/milestone.routes";
+import milestoneRoutes from "./routes/milestone.route";
+
+// constants
 import {
 	AUTH_BASE_ROUTE,
 	BID_BASE_ROUTE,
