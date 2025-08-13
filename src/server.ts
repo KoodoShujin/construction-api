@@ -12,9 +12,11 @@ import morgan from "morgan";
 import authRoutes from "./routes/auth.routes";
 import projectRoutes from "./routes/project.routes";
 import bidRoutes from "./routes/bid.routes";
+import milestoneRoutes from "./routes/milestone.routes";
 import {
 	AUTH_BASE_ROUTE,
 	BID_BASE_ROUTE,
+	MILESTONE_BASE_ROUTE,
 	PROJECT_BASE_ROUTE,
 } from "./shared/constant/server.constant";
 
@@ -36,6 +38,7 @@ async function bootstrap() {
 	app.use(AUTH_BASE_ROUTE, authRoutes);
 	app.use(PROJECT_BASE_ROUTE, projectRoutes);
 	app.use(BID_BASE_ROUTE, bidRoutes);
+	app.use(MILESTONE_BASE_ROUTE, milestoneRoutes);
 
 	try {
 		// sync db
